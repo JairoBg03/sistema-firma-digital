@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Firma Digital{% endblock %}
+{% block content %}
+{% if not ca_ok %}
+  <div class="alert alert-warning">
+    <strong>Atencion:</strong> no se encontro la Autoridad Certificadora.
+    Ejecuta <code>./generar_ca.sh</code> (o <code>generar_ca.bat</code> en Windows) antes de firmar.
+  </div>
+{% endif %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Modulo 1 &middot; Firmar documento</div>
+      <div class="card-body">
+        <p class="text-muted">Sube un PDF. El sistema genera el hash SHA-256, lo firma con la
+           clave privada de la CA y crea un codigo QR de verificacion.</p>
+        <form action="/firmar" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Documento (PDF)</label>
+            <input type="file" name="documento" class="form-control" accept="application/pdf" required>
+          </div>
+          <button class="btn btn-primary w-100" style="background:#1F4E79;border:none;">Firmar documento</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Modulo 2 &middot; Verificar firma</div>
+      <div class="card-body">
+        <p class="text-muted">Sube el PDF y su archivo de firma (.sig). El sistema recalcula el
+           hash y valida la firma con la clave publica.</p>
+        <form action="/verificar" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Documento (PDF)</label>
+            <input type="file" name="documento" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Firma (.sig)</label>
+            <input type="file" name="firma" class="form-control" required>
+          </div>
+          <button class="btn btn-success w-100">Verificar firma</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

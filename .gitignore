@@ -1,0 +1,14 @@
+# Claves y certificados: NUNCA subir la clave privada a GitHub
+universidad.key
+*.key
+
+# Archivos generados
+repositorio/*.pdf
+repositorio/*.sig
+repositorio/*.png
+repositorio/historial.json
+tmp/
+__pycache__/
+*.pyc
+.venv/
+venv/

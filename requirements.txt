@@ -1,0 +1,4 @@
+cryptography>=42.0
+flask>=3.0
+pycryptodome>=3.20
+qrcode[pil]>=7.4

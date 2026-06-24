@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">{{ titulo }}</div>
+  <div class="card-body">
+    {% if verificacion %}
+      {% if exito %}
+        <h4><span class="badge badge-ok">FIRMA VALIDA &#10003;</span></h4>
+        <p class="text-muted">El documento es autentico y no fue modificado.</p>
+      {% else %}
+        <h4><span class="badge badge-fail">FIRMA INVALIDA &#10007;</span></h4>
+        <p class="text-muted">El documento fue alterado o la firma no corresponde a la CA.</p>
+      {% endif %}
+    {% else %}
+      <h4><span class="badge badge-ok">Operacion exitosa &#10003;</span></h4>
+    {% endif %}
+
+    <table class="table table-sm mt-3">
+      {% for k, v in datos.items() %}
+      <tr><th style="width:180px">{{ k }}</th><td><code>{{ v }}</code></td></tr>
+      {% endfor %}
+    </table>
+
+    {% if descargas %}
+      <div class="alert alert-info py-2">
+        <strong>Descarga tu firma:</strong> necesitas el archivo <code>.sig</code> para
+        verificar el documento despues (Modulo 2).
+      </div>
+      <div class="my-3">
+        {% for label, fname in descargas %}
+          <a href="/descargar/{{ fname }}" class="btn btn-outline-primary me-2 mb-2">&#11015; {{ label }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if qr %}
+      <div class="text-center my-3">
+        <p class="text-muted mb-1">Codigo QR de verificacion publica</p>
+        <img src="/repositorio/{{ qr }}" width="180" alt="QR">
+      </div>
+    {% endif %}
+
+    <a href="/" class="btn btn-outline-secondary mt-2">&larr; Volver</a>
+  </div>
+</div>
+{% endblock %}
