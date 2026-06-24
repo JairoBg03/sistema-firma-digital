@@ -4,7 +4,7 @@ Este proyecto implementa una plataforma web e interactiva para la firma y verifi
 
 ---
 
-## 🚀 Arquitectura del Sistema
+## Arquitectura del Sistema
 
 El sistema se basa en un esquema híbrido de firma digital asimétrica:
 
@@ -26,7 +26,7 @@ graph TD
 
 ---
 
-## 📂 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
 sistema_firma/
@@ -49,7 +49,7 @@ sistema_firma/
 
 ---
 
-## 🛠️ Requisitos e Instalación
+## Requisitos e Instalación
 
 ### Requisitos Previos
 * **Python 3.10** o superior.
@@ -74,7 +74,7 @@ pip install -r requirements.txt
 
 ---
 
-## ⚙️ Guía de Uso
+## Guía de Uso
 
 ### 1. Inicialización de la Autoridad Certificadora (CA)
 Antes de firmar cualquier documento, se debe generar el par de claves de la CA. Este proceso crea el certificado público X.509 (`universidad.crt`) y la clave privada (`universidad.key`):
@@ -125,7 +125,7 @@ Accede a la interfaz a través de: `http://localhost:5000`
 
 ---
 
-## 🔒 Consideraciones de Seguridad y Buenas Prácticas
+## Consideraciones de Seguridad y Buenas Prácticas
 
 1. **Gestión de Llaves**: La seguridad de una firma digital reside exclusivamente en el secreto de la clave privada. Si `universidad.key` se ve comprometida, todo el sistema pierde su validez criptográfica.
 2. **Entorno Académico**: Este sistema utiliza certificados autofirmados locales. Para una implementación en producción con validez legal (por ejemplo, en el marco de la IOFE de INDECOPI en Perú), es obligatorio utilizar certificados emitidos por una Entidad de Certificación Acreditada y firmadores con Sellado de Tiempo (Timestamping).
